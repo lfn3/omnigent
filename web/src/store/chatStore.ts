@@ -83,6 +83,7 @@ import {
   beginLocalElicitationResolution,
   cancelLocalElicitationResolution,
 } from "@/lib/localElicitationResolutions";
+import { openPlanReviewDraft } from "@/lib/planReviewDrafts";
 import { emitUiOpenFile } from "@/lib/uiFileRequests";
 import {
   ApiError,
@@ -10850,6 +10851,8 @@ export function handleSessionEvent(event: StreamEvent, streamConversationId?: st
     applyToConversation({ status: "idle", sendLatchedAt: null });
     useChatStore.getState().flushBackgroundQueues();
   };
+
+  openPlanReviewDraft(event, sourceConversationId);
 
   switch (event.type) {
     case "response_completed":
